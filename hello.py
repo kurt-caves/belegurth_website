@@ -1,4 +1,5 @@
-from flask import Flask
+from flask import Flask, request,render_template
+from markupsafe import escape
 
 # creating the instance of the flask class
 # the first argument is the name of the apps module or package __name__
@@ -8,9 +9,13 @@ app = Flask(__name__)
 # app is now an instance of the flask class and has 
 # a method called route this is telling flask that
 # the "/" URL should trigger our function
-@app.route("/")
-def hello_world():
-    return "<p>Hello World!<p>"
+@app.route('/')
+def index():
+    return 'Index Page'
 
-# if __name__ == "__main__":
-#     app.run()
+@app.route("/hello/")
+@app.route('/hello/<name>')
+def hello(name=None):
+    return render_template('hello.html', person=name)
+
+
